@@ -151,6 +151,7 @@ open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
                     com.android.settings.applications.AswAdapterClipboardRead.makeAppListPageProvider(),
                     com.android.settings.applications.AswAdapterUseHardenedMalloc.makeAppListPageProvider(),
                     com.android.settings.applications.AswAdapterUseExtendedVaSpace.makeAppListPageProvider(),
+                    com.android.settings.applications.AswAdapterNativeDebugging.makeAppListPageProvider(),
                 )
             )
 
