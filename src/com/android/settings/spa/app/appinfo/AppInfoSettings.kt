@@ -227,6 +227,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
         }
 
         Category(title = stringResource(R.string.exploit_protection_category_title)) {
+            com.android.settings.applications.AppHardenedMallocPreference(app)
         }
 
         Category(title = stringResource(R.string.app_install_details_group_title)) {

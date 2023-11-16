@@ -149,6 +149,7 @@ open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
                 arrayOf(
                     com.android.settings.applications.AswAdapterManagePlayIntegrityApi.makeAppListPageProvider(),
                     com.android.settings.applications.AswAdapterClipboardRead.makeAppListPageProvider(),
+                    com.android.settings.applications.AswAdapterUseHardenedMalloc.makeAppListPageProvider(),
                 )
             )
 

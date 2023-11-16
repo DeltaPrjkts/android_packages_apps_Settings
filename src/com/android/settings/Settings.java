@@ -688,6 +688,7 @@ public class Settings extends SettingsActivity {
     public static class AppManagePlayIntegrityApiActivity extends SettingsActivity {}
 
     public static class AppClipboardReadActivity extends SettingsActivity {}
+    public static class AppHardenedMallocActivity extends SettingsActivity {}
 
     public static class ExploitProtectionActivity extends SettingsActivity {}
 
