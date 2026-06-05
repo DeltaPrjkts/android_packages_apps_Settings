@@ -82,12 +82,6 @@ public class SettingsApplication extends Application {
         // Force all loadLabel() calls to sanitize package labels
         PackageItemInfo.forceSafeLabels();
 
-        if (getUserId() == android.os.UserHandle.USER_SYSTEM) {
-            com.android.settingslib.utils.ThreadUtils.postOnBackgroundThread(() -> {
-                com.android.settings.users.UserRestrictions.fixupPrivateSpaceRestrictions(this);
-            });
-        }
-
         if (Flags.catalyst()) {
             CatalystFlagProviderFactory.INSTANCE.setProvider(
                     new CatalystFlagProvider() {
@@ -113,6 +107,13 @@ public class SettingsApplication extends Application {
         // Add null checking to avoid test case failed.
         if (getApplicationContext() != null) {
             ElapsedTimeUtils.assignSuwFinishedTimeStamp(getApplicationContext());
+        }
+
+        if (getUserId() == android.os.UserHandle.USER_SYSTEM) {
+            com.android.settingslib.utils.ThreadUtils.postOnBackgroundThread(() -> {
+                com.android.settings.users.UserRestrictions.fixupPrivateSpaceRestrictions(this);
+            });
+            com.android.settings.development.TetheringHardwareAccelFixup.run(this);
         }
 
         // Set Spa environment.
