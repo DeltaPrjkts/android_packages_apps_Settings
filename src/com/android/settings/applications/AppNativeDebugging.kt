@@ -57,6 +57,8 @@ class AppNativeDebuggingFragment : AswExploitProtectionFragment<AswDenyNativeDeb
 class AppDefaultNativeDebuggingPrefController(ctx: Context, key: String) :
     BoolSettingFragmentPrefController(ctx, key, ExtSettings.ALLOW_NATIVE_DEBUG_BY_DEFAULT) {
 
+    override fun getAvailabilityStatus() = gateOnSELinuxFlagsSupport(super.getAvailabilityStatus())
+
     override fun getSummary(): CharSequence {
         return resText(if (setting.get(mContext)) R.string.aep_default_summary_allowed_for_3p_apps else R.string.aep_default_summary_blocked)
     }
@@ -89,6 +91,6 @@ class AppDefaultNativeDebuggingFragment : BoolSettingFragment() {
 class NativeDebuggingAppListPrefController(context: Context, preferenceKey: String) :
     AswAppListPrefController(context, preferenceKey, AswAdapterNativeDebugging) {
 
-    override fun getAvailabilityStatus() = ExtSettingControllerHelper
-        .getSecondaryUserOnlySettingAvailability(mContext)
+    override fun getAvailabilityStatus() = gateOnSELinuxFlagsSupport(ExtSettingControllerHelper
+        .getSecondaryUserOnlySettingAvailability(mContext))
 }

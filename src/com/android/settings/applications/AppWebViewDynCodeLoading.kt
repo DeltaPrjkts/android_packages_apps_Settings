@@ -46,6 +46,8 @@ class AppWebViewDynCodeLoadingFragment : AswExploitProtectionFragment<AswRestric
 class AppDefaultWebViewDynCodeLoadingPrefController(ctx: Context, key: String) :
         BoolSettingFragmentPrefController(ctx, key, ExtSettings.RESTRICT_WEBVIEW_DYN_CODE_LOADING_BY_DEFAULT) {
 
+    override fun getAvailabilityStatus() = gateOnSELinuxFlagsSupport(super.getAvailabilityStatus())
+
     override fun getSummaryOn() = resText(R.string.aep_default_summary_disabled)
     override fun getSummaryOff() = resText(R.string.aep_default_summary_enabled_for_3p_apps)
 }
@@ -70,6 +72,6 @@ class AppDefaultWebViewDynCodeLoadingFragment : BoolSettingFragment() {
 class WebViewDynCodeLoadingAppListPrefController(context: Context, preferenceKey: String) :
     AswAppListPrefController(context, preferenceKey, AswAdapterWebViewDynCodeLoading) {
 
-    override fun getAvailabilityStatus() = ExtSettingControllerHelper
-        .getSecondaryUserOnlySettingAvailability(mContext)
+    override fun getAvailabilityStatus() = gateOnSELinuxFlagsSupport(ExtSettingControllerHelper
+        .getSecondaryUserOnlySettingAvailability(mContext))
 }

@@ -51,7 +51,8 @@ class AppMemoryDynCodeLoadingFragment : AswExploitProtectionFragment<AswRestrict
     }
 
     override fun updateFooter(fp: FooterPreference) {
-        fp.setTitle(R.string.aep_memory_dcl_footer)
+        fp.setTitle(withPartialDclEnforcementNote(requireContext(),
+                getText(R.string.aep_memory_dcl_footer)))
     }
 }
 
@@ -80,7 +81,7 @@ class AppDefaultMemoryDynCodeLoadingFragment : BoolSettingFragment() {
         val s = getString(R.string.app_exploit_protection_default_value_warning) + "\n\n" +
                 getString(R.string.aep_memory_dcl_footer) + "\n\n" +
                 getString(R.string.aep_default_dcl_footer_ending)
-        return builder.setTitle(s).build()
+        return builder.setTitle(withPartialDclEnforcementNote(requireContext(), s)).build()
     }
 }
 
