@@ -129,6 +129,8 @@ public abstract class AswAppInfoFragment<T extends AppSwitch>
                 if (immutabilityReason == AppSwitch.IR_EXPLOIT_PROTECTION_COMPAT_MODE) {
                     summary = getString(R.string.aep_ir_exploit_protection_compat_mode,
                             getString(R.string.aep_compat_mode_title));
+                } else if (immutabilityReason == AppSwitch.IR_UNSUPPORTED_BY_KERNEL) {
+                    summary = getString(R.string.aep_ir_unsupported_by_kernel);
                 }
             }
             if (enabled.isChecked) {
